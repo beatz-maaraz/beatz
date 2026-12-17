@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Beatz Brand Color Tokens (Separated from neutral layout tokens)
+   ========================================================================== */
+
+:root {
+  --brand-primary: #0081fb;
+  --brand-primary-hover: #0064e0;
+  --brand-secondary: #00b2ff;
+  --brand-accent: #1c2b33;
+  --brand-gradient: linear-gradient(135deg, #0081fb 0%, #0064e0 55%, #00b2ff 100%);
+  --brand-badge-bg: #ffb900;
+  --brand-badge-text: #000000;
+  --shadow-float: 0 6px 20px rgba(0, 129, 251, 0.28);
+}
+
+[data-theme="dark"] {
+  --brand-primary: #3b9eff;
+  --brand-primary-hover: #0081fb;
+  --brand-secondary: #38bdf8;
+}
+
+[data-theme="editorial"] {
+  --brand-primary: #0081fb;
+  --brand-primary-hover: #0064e0;
+  --brand-secondary: #00b2ff;
+}

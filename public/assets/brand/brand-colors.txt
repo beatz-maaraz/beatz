@@ -1,0 +1,32 @@
+BEATZ BRAND COLOR PALETTE
+=========================
+
+Primary Brand Colors
+--------------------
+Primary Blue       : #0081fb   (rgb(0, 129, 251))
+Primary Hover      : #0064e0   (rgb(0, 100, 224))
+Secondary Cyan     : #00b2ff   (rgb(0, 178, 255))
+Accent Charcoal    : #1c2b33   (rgb(28, 43, 51))
+
+Brand Gradient
+--------------
+Primary Gradient   : linear-gradient(135deg, #0081fb 0%, #0064e0 55%, #00b2ff 100%)
+Accent Bar         : linear-gradient(90deg, #0064e0 0%, #0081fb 50%, #00b2ff 100%)
+
+Dark Theme Overrides ([data-theme="dark"])
+-----------------------------------------
+Primary Blue       : #3b9eff   (rgb(59, 158, 255))
+Primary Hover      : #0081fb   (rgb(0, 129, 251))
+Secondary Cyan     : #38bdf8   (rgb(56, 189, 248))
+
+Editorial Theme ([data-theme="editorial"])
+------------------------------------------
+Primary Blue       : #0081fb
+Primary Hover      : #0064e0
+Secondary Cyan     : #00b2ff
+
+Badges & Glows
+--------------
+Badge Background   : #ffb900
+Badge Text         : #000000
+Float Shadow       : 0 6px 20px rgba(0, 129, 251, 0.28)

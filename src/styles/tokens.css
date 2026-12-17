@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Design System Tokens — Surfaces, Typography & Geometry
+   (Brand colors live in ./brand.css)
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f2f4f7;
+  --bg-footer: #f2f4f7;
+  --bg-hero-gradient: linear-gradient(125deg, #dbeafe 0%, #bfdbfe 52%, #e0f2fe 100%);
+  --bg-banner-dark: linear-gradient(120deg, #0b141a 0%, #1c2b33 100%);
+  --bg-banner-editorial: linear-gradient(120deg, #e8f3ff 0%, #d2e7ff 100%);
+
+  /* Text */
+  --text-primary: #1c2b33;
+  --text-secondary: #344854;
+  --text-muted: #5d6f7a;
+  --text-on-accent: #ffffff;
+
+  /* Borders & Shadows */
+  --border-subtle: rgba(28, 43, 51, 0.09);
+  --border-strong: rgba(28, 43, 51, 0.22);
+  --shadow-card: 0 2px 10px rgba(28, 43, 51, 0.07);
+
+  /* Typography */
+  --font-sans: 'Segoe UI', SegoeUI, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Segoe UI', SegoeUI, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Geometry & Layout */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+  --container-max: 1600px;
+  --gutter: clamp(16px, 5vw, 72px);
+}
+
+/* Optional Dark Preset */
+[data-theme="dark"] {
+  --bg-page: #0b141a;
+  --bg-surface: #131e26;
+  --bg-surface-elevated: #1c2b33;
+  --bg-footer: #0e181f;
+  --bg-hero-gradient: linear-gradient(135deg, #0f1d2b 0%, #162e47 55%, #0b141a 100%);
+  --bg-banner-editorial: linear-gradient(120deg, #132230 0%, #0f2c47 100%);
+
+  --text-primary: #ffffff;
+  --text-secondary: #d4dde3;
+  --text-muted: #93a4b0;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Warm Editorial Preset */
+[data-theme="editorial"] {
+  --bg-page: #faf9f8;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f3f2f1;
+  --bg-footer: #f3f2f1;
+  --bg-hero-gradient: linear-gradient(135deg, #e1dfdd 0%, #c8c6c4 60%, #edebe9 100%);
+}
