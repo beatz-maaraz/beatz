@@ -1,4 +1,5 @@
 import PortalHeader from '../components/PortalHeader';
+import { BRAND } from '../brand';
 
 export default function DocsPage({ navigate }) {
   function scrollToSection(e, id) {
@@ -8,58 +9,102 @@ export default function DocsPage({ navigate }) {
 
   return (
     <>
-      <a href="#docs-main" className="sr-only" onClick={(e) => scrollToSection(e, 'docs-main')}>Skip to documentation</a>
+      <a href="#docs-main" className="sr-only" onClick={(e) => scrollToSection(e, 'docs-main')}>
+        Skip to documentation
+      </a>
       <PortalHeader navigate={navigate} activeRoute="/docs" />
 
       <main id="docs-main" className="container docs-layout">
         <aside className="docs-sidebar" aria-label="Documentation sections">
-          <h3>Documentation</h3>
+          <h3>Architecture</h3>
           <ul>
-            <li><a href="#quick-start" onClick={(e) => scrollToSection(e, 'quick-start')}>Quick Start</a></li>
-            <li><a href="#listing-apps" onClick={(e) => scrollToSection(e, 'listing-apps')}>Listing Multiple Apps</a></li>
-            <li><a href="#theme-tokens" onClick={(e) => scrollToSection(e, 'theme-tokens')}>Theme &amp; Tokens</a></li>
-            <li><a href="#search-mobile" onClick={(e) => scrollToSection(e, 'search-mobile')}>Search &amp; Mobile Nav</a></li>
-            <li><a href="#files" onClick={(e) => scrollToSection(e, 'files')}>Project Structure</a></li>
+            <li><a href="#overview" onClick={(e) => scrollToSection(e, 'overview')}>1. System Overview</a></li>
+            <li><a href="#brand-isolation" onClick={(e) => scrollToSection(e, 'brand-isolation')}>2. Brand Isolation</a></li>
+            <li><a href="#routing-deploy" onClick={(e) => scrollToSection(e, 'routing-deploy')}>3. Routing &amp; Vercel SPA</a></li>
+            <li><a href="#theming" onClick={(e) => scrollToSection(e, 'theming')}>4. Design &amp; Theme Tokens</a></li>
+            <li><a href="#performance" onClick={(e) => scrollToSection(e, 'performance')}>5. Performance &amp; Mobile</a></li>
+            <li><a href="#structure" onClick={(e) => scrollToSection(e, 'structure')}>6. Directory Layout</a></li>
           </ul>
         </aside>
 
         <article className="docs-content">
-          <h1>App Portal Documentation (React)</h1>
+          <h1>{BRAND.name} Portal — Engineering Documentation</h1>
           <p>
-            This modular React + Vite application is built from the reverse-engineered structure of <code>microsoft.com/en-in</code>,
-            with dedicated product pages for <strong>SafeDrive Cleaner</strong> and <strong>AutomateHZ</strong>.
+            A zero-router-dependency React 19 + Vite 6 application portal engineered for native Windows utilities
+            (<strong>SafeDrive Cleaner</strong> and <strong>AutomateHZ</strong>). The codebase separates neutral layout
+            primitives from brand identity, isolates per-product themes at the document root, and enforces
+            GPU-composited animations with 44px+ mobile touch targets.
           </p>
 
-          <h2 id="quick-start">1. Quick Start</h2>
-          <p>Install dependencies and start the Vite development server:</p>
-          <pre className="docs-code">npm install &amp;&amp; npm run dev</pre>
-
-          <h2 id="listing-apps">2. Listing Multiple Apps</h2>
+          <h2 id="overview">1. System Overview &amp; Local Workflow</h2>
           <p>
-            Add entries to <code>FEATURED_CARDS</code> or <code>PLATFORM_CARDS</code> in <code>src/pages/PortalPage.jsx</code>.
-            Every card automatically participates in live header search filtering.
+            Scripts in <code>package.json</code> invoke <code>node node_modules/vite/bin/vite.js</code> directly so
+            CI/CD environments (including Linux containers on Vercel) never fail on <code>.bin/vite</code> execute
+            permissions.
           </p>
+          <pre className="docs-code">
+{`npm install
+npm run dev     # Vite dev server on :4174
+npm run build   # Production bundle -> dist/`}
+          </pre>
 
-          <h2 id="theme-tokens">3. Theme &amp; Tokens</h2>
+          <h2 id="brand-isolation">2. Brand Isolation (<code>src/brand/</code>)</h2>
           <p>
-            All global design tokens (colors, typography, rounded radii, shadows) live in <code>src/styles/tokens.css</code>.
-            Individual product pages like <code>AutomateHzPage.jsx</code> can override tokens cleanly via scoped classes.
+            All brand metadata, lockups, and palette overrides are decoupled from application logic and re-exported
+            through a single barrel module (<code>src/brand/index.js</code>):
           </p>
-
-          <h2 id="search-mobile">4. Search &amp; Mobile Navigation</h2>
           <ul>
-            <li><strong>Live Search</strong>: The permanently open header search bar filters portal cards in real time.</li>
-            <li><strong>Dedicated App Headers</strong>: Both app views use sticky frosted-glass headers with scroll-spy highlights.</li>
-            <li><strong>Mobile View</strong>: Responsive grids, 2-column language stacks, and slide-down mobile drawers.</li>
+            <li><code>src/brand/brand.js</code> — Single source of truth for <code>BRAND</code> copy, asset URIs, and hex tokens.</li>
+            <li><code>src/brand/BrandLogo.jsx</code> — Exports <code>BrandMark</code>, <code>BrandLockup</code>, and <code>BrandFromLockup</code>.</li>
+            <li><code>src/brand/brand.css</code> — Brand palette (<code>#0081fb</code>, <code>#0064e0</code>, <code>#00b2ff</code>, <code>#1c2b33</code>) loaded after <code>tokens.css</code>.</li>
+            <li><code>src/brand/brand-colors.txt</code> — Human-readable palette specification for design handoff.</li>
           </ul>
 
-          <h2 id="files">5. Project Structure</h2>
+          <h2 id="routing-deploy">3. History API Routing &amp; Vercel SPA Rewrites</h2>
+          <p>
+            Navigation is handled by a lightweight History API state machine in <code>src/App.jsx</code> backed by
+            <code>src/config/routes.js</code> (<code>ROUTE_TITLES</code>, <code>ROUTE_FAVICONS</code>, and
+            <code>normalizePath</code>). Legacy hash routes (<code>#/route</code>) are transparently upgraded via
+            <code>history.replaceState</code>.
+          </p>
+          <p>
+            For direct deep-link loads in production (e.g., <code>/autorefreshrate</code> or <code>/docs</code>),
+            <code>vercel.json</code> rewrites all incoming paths to <code>/index.html</code>:
+          </p>
+          <pre className="docs-code">
+{`{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}`}
+          </pre>
+
+          <h2 id="theming">4. Token Cascade &amp; Scoped Product Themes</h2>
           <ul>
-            <li><code>src/App.jsx</code> — History API router for Portal, SafeDrive Cleaner, AutomateHZ, Donate, and Docs</li>
-            <li><code>src/components/</code> — <code>PortalHeader</code>, <code>AppHeader</code>, <code>DonateQrDrawer</code>, <code>Icons</code></li>
-            <li><code>src/pages/</code> — <code>PortalPage</code>, <code>SafeDriveCleanerPage</code>, <code>AutomateHzPage</code>, <code>DonatePage</code>, <code>DocsPage</code></li>
-            <li><code>src/styles/</code> — <code>tokens.css</code>, <code>layout.css</code>, <code>pages.css</code></li>
+            <li><strong>Neutral Tokens (<code>src/styles/tokens.css</code>)</strong>: Surfaces, typography, radii, and elevation shadows, with <code>[data-theme="dark"]</code> and <code>[data-theme="editorial"]</code> presets.</li>
+            <li><strong>Root-Level Product Overrides</strong>: <code>AutomateHzPage</code> applies <code>gaming-theme</code> to both <code>document.documentElement</code> and <code>document.body</code>, ensuring viewport scrollbars (<code>scrollbar-color</code>, <code>::-webkit-scrollbar*</code>) and <code>color-scheme: dark</code> inherit the crimson/ember palette (<code>#ff3b5c</code> / <code>#ff8a00</code> on <code>#09090b</code>).</li>
           </ul>
+
+          <h2 id="performance">5. Rendering Performance &amp; Mobile Ergonomics</h2>
+          <ul>
+            <li><strong>Zero Scroll-Thrash Reveals</strong>: <code>App.jsx</code> uses <code>IntersectionObserver</code> (without a redundant scroll listener) and clears stagger <code>transitionDelay</code> post-reveal so hover states stay instantaneous.</li>
+            <li><strong>rAF-Throttled Scroll-Spy</strong>: <code>AppHeader.jsx</code> batches section geometry reads inside <code>requestAnimationFrame</code>.</li>
+            <li><strong>GPU Compositing</strong>: Hero grid drift (<code>@keyframes gridDrift</code>) and reveal transitions animate <code>transform: translate3d(...)</code> and <code>opacity</code> only, avoiding main-thread repaints.</li>
+            <li><strong>Touch Targets</strong>: Interactive controls enforce <code>min-height: 44px</code>, <code>touch-action: manipulation</code>, and <code>min-width: 0</code> grid containment on viewports <code>&le; 640px</code>.</li>
+          </ul>
+
+          <h2 id="structure">6. Directory Layout</h2>
+          <pre className="docs-code">
+{`public/assets/
+├── apps/     # Product icons & tray badges (automatehz-*, safedrive-icon.png)
+├── brand/    # Beatz brand marks (beatz-icon.png, beatz-brand.png, beatz-from.png)
+└── web/      # Portal & showcase card artwork (card-*.jpg)
+
+src/
+├── brand/       # Isolated brand config, CSS tokens & logo components
+├── config/      # Route titles, favicons & path normalization
+├── components/  # PortalHeader, AppHeader, DonateQrDrawer, Icons
+├── pages/       # Portal, Platform, Releases, Support, Docs, Donate, Login, Profile, App pages
+└── styles/      # tokens.css, layout.css, pages.css`}
+          </pre>
         </article>
       </main>
     </>
