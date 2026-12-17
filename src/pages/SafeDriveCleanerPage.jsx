@@ -103,7 +103,7 @@ export default function SafeDriveCleanerPage({ navigate }) {
 
       <AppHeader
         title="SafeDrive Cleaner"
-        iconSrc="/assets/safedrive-icon.png"
+        iconSrc="/assets/apps/safedrive-icon.png"
         badgeText="v3.3.6"
         badgeType="version"
         headerClassName="sdc-header"
@@ -118,7 +118,7 @@ export default function SafeDriveCleanerPage({ navigate }) {
           <div className="container sdc-hero__grid">
             <div>
               <div className="sdc-brand-chip">
-                <img src="/assets/safedrive-icon.png" alt="SafeDrive Cleaner icon" />
+                <img src="/assets/apps/safedrive-icon.png" alt="SafeDrive Cleaner icon" />
                 <span>SafeDrive Cleaner v3.3.6 · Windows 11 C# WPF + Rust Core</span>
               </div>
 
@@ -163,7 +163,7 @@ export default function SafeDriveCleanerPage({ navigate }) {
             <div className="sdc-window" aria-label="SafeDrive Cleaner live preview">
               <div className="sdc-window__bar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <img src="/assets/safedrive-icon.png" alt="" width="18" height="18" style={{ borderRadius: 4 }} />
+                  <img src="/assets/apps/safedrive-icon.png" alt="" width="18" height="18" style={{ borderRadius: 4 }} />
                   <span>SafeDrive Cleaner — Local Disk (C:)</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

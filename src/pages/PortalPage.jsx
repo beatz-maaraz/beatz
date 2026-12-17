@@ -10,8 +10,8 @@ const FEATURED_CARDS = [
     desc: 'Windows C# WPF + Rust disk analyzer for safe C: cache wiping and duplicate detection.',
     cta: 'View app',
     route: '/safedrivecleaner',
-    image: '/assets/card-safedrive.jpg',
-    appIcon: '/assets/safedrive-icon.png',
+    image: '/assets/web/card-safedrive.jpg',
+    appIcon: '/assets/apps/safedrive-icon.png',
     chipLabel: 'SafeDrive Cleaner',
     darkChip: false,
   },
@@ -22,8 +22,8 @@ const FEATURED_CARDS = [
     desc: 'Python + Win32 tray utility that switches laptop refresh rates between AC power and battery.',
     cta: 'View app',
     route: '/autorefreshrate',
-    image: '/assets/card-automatehz.jpg',
-    appIcon: '/assets/automatehz-icon.png',
+    image: '/assets/web/card-automatehz.jpg',
+    appIcon: '/assets/apps/automatehz-icon.png',
     chipLabel: 'AutomateHZ · 165Hz',
     darkChip: true,
   },
@@ -33,7 +33,7 @@ const FEATURED_CARDS = [
     title: 'Flagship Edition X',
     desc: 'Maximum throughput and low-latency performance for demanding workloads.',
     cta: 'View specs',
-    image: '/assets/card-flagship.jpg',
+    image: '/assets/web/card-flagship.jpg',
   },
   {
     id: 'compact',
@@ -41,7 +41,7 @@ const FEATURED_CARDS = [
     title: 'Compact Edition S',
     desc: 'Lightweight, fast-booting runtime built for everyday productivity.',
     cta: 'Get started',
-    image: '/assets/card-compact.jpg',
+    image: '/assets/web/card-compact.jpg',
   },
 ];
 
@@ -52,7 +52,7 @@ const PLATFORM_CARDS = [
     title: 'Desktop & CLI Tools',
     desc: 'Fast local utilities and cross-platform tools built for everyday workflows.',
     cta: 'Learn more',
-    image: '/assets/card-cli-tools.jpg',
+    image: '/assets/web/card-cli-tools.jpg',
   },
   {
     id: 'copilot',
@@ -60,7 +60,7 @@ const PLATFORM_CARDS = [
     title: 'AI Workflow Copilot',
     desc: 'Automate repetitive tasks and surface insights directly inside your apps.',
     cta: 'Learn more',
-    image: '/assets/card-ai-copilot.jpg',
+    image: '/assets/web/card-ai-copilot.jpg',
   },
   {
     id: 'cloud',
@@ -68,7 +68,7 @@ const PLATFORM_CARDS = [
     title: 'Limitless Cloud Scale',
     desc: 'Deploy resilient services that adapt automatically to traffic spikes.',
     cta: 'Get started',
-    image: '/assets/card-cloud-scale.jpg',
+    image: '/assets/web/card-cloud-scale.jpg',
   },
   {
     id: 'collab',
@@ -76,7 +76,7 @@ const PLATFORM_CARDS = [
     title: 'Team Collaboration Hub',
     desc: 'Real-time chat, video, and shared workspaces in a single connected portal.',
     cta: 'Find your plan',
-    image: '/assets/card-collab-hub.jpg',
+    image: '/assets/web/card-collab-hub.jpg',
   },
 ];
 
@@ -131,9 +131,9 @@ export default function PortalPage({ navigate }) {
                   <div className="hero__mockup">
                     <div className="mockup-bar"><span /><span /><span /></div>
                     <div className="mockup-body">
-                      <img src="/assets/card-safedrive.jpg" alt="SafeDrive Cleaner Studio Preview" />
+                      <img src="/assets/web/card-safedrive.jpg" alt="SafeDrive Cleaner Studio Preview" />
                       <div className="mockup-overlay-badge">
-                        <img src="/assets/safedrive-icon.png" alt="" />
+                        <img src="/assets/apps/safedrive-icon.png" alt="" />
                         <span>SafeDrive Cleaner v3.3.6</span>
                       </div>
                     </div>
@@ -156,7 +156,7 @@ export default function PortalPage({ navigate }) {
                   <div className="hero__mockup">
                     <div className="mockup-bar"><span /><span /><span /></div>
                     <div className="mockup-body">
-                      <img src="/assets/card-ai-copilot.jpg" alt="AI Workflow Copilot Preview" />
+                      <img src="/assets/web/card-ai-copilot.jpg" alt="AI Workflow Copilot Preview" />
                       <div className="mockup-overlay-badge">
                         <span>AI Workflow Copilot · Suite</span>
                       </div>
@@ -293,7 +293,7 @@ export default function PortalPage({ navigate }) {
               <a href="#platform" className="btn btn-primary">Check compatibility</a>
             </div>
             <div className="feature-banner__art">
-              <img src="/assets/card-cloud-scale.jpg" alt="Cloud Platform Architecture Visual" loading="lazy" />
+              <img src="/assets/web/card-cloud-scale.jpg" alt="Cloud Platform Architecture Visual" loading="lazy" />
             </div>
           </div>
         </section>
@@ -329,7 +329,7 @@ export default function PortalPage({ navigate }) {
               </a>
             </div>
             <div className="feature-banner__art">
-              <img src="/assets/card-collab-hub.jpg" alt="Open Source & Community Impact Visual" loading="lazy" />
+              <img src="/assets/web/card-collab-hub.jpg" alt="Open Source & Community Impact Visual" loading="lazy" />
             </div>
           </div>
         </section>

@@ -114,10 +114,10 @@ export default function AppHeader({
           <img
             src={iconSrc}
             alt={`${title} icon`}
-            width="26"
-            height="26"
+            width="30"
+            height="30"
             style={{
-              borderRadius: '6px',
+              borderRadius: '7px',
               objectFit: 'cover',
               boxShadow: badgeType === 'gaming' ? '0 0 12px rgba(255,59,92,0.35)' : undefined,
             }}

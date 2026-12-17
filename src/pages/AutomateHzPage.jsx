@@ -38,7 +38,7 @@ export default function AutomateHzPage({ navigate }) {
 
       <AppHeader
         title="AutomateHZ"
-        iconSrc="/assets/automatehz-icon.png"
+        iconSrc="/assets/apps/automatehz-icon.png"
         badgeText="AUTO HZ"
         badgeType="gaming"
         headerClassName="gaming-header"
@@ -53,7 +53,7 @@ export default function AutomateHzPage({ navigate }) {
           <div className="container gaming-hero__grid">
             <div>
               <div className="gaming-chip">
-                <img src="/assets/automatehz-icon.png" alt="" width="20" height="20" style={{ borderRadius: 5 }} />
+                <img src="/assets/apps/automatehz-icon.png" alt="" width="24" height="24" style={{ borderRadius: 6 }} />
                 <span>AutomateHZ · Gaming Laptop Tray Utility (Windows)</span>
               </div>
 

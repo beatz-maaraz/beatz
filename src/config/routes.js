@@ -15,8 +15,8 @@ export const ROUTE_TITLES = {
 
 export const ROUTE_FAVICONS = {
   '/': BRAND.assets.icon,
-  '/safedrivecleaner': '/assets/safedrive-icon.png',
-  '/autorefreshrate': '/assets/automatehz-icon.png',
+  '/safedrivecleaner': '/assets/apps/safedrive-icon.png',
+  '/autorefreshrate': '/assets/apps/automatehz-icon.png',
 };
 
 export function normalizePath(p) {

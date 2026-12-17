@@ -8,7 +8,7 @@ const MODULES = [
     badge: 'Developer Kit',
     title: 'Desktop & CLI Tools',
     tagline: 'Zero-bloat native utilities built for everyday Windows & cross-platform speed.',
-    image: '/assets/card-cli-tools.jpg',
+    image: '/assets/web/card-cli-tools.jpg',
     highlights: [
       'Sub-second startup with native Rust & .NET 10 binaries',
       'Clean CLI + tray workflows with structured audit logs',
@@ -21,7 +21,7 @@ const MODULES = [
     badge: 'Intelligent Automation',
     title: 'AI Workflow Copilot',
     tagline: 'Orchestrate repeatable maintenance, build checks, and developer tasks automatically.',
-    image: '/assets/card-ai-copilot.jpg',
+    image: '/assets/web/card-ai-copilot.jpg',
     highlights: [
       'Structured JSON & MCP tool schemas for predictable automation',
       'Policy-guarded execution before destructive file operations',
@@ -34,7 +34,7 @@ const MODULES = [
     badge: 'Cloud Infrastructure',
     title: 'Limitless Cloud Scale',
     tagline: 'Resilient CDN delivery, installer verification mirrors, and zero-downtime edge routing.',
-    image: '/assets/card-cloud-scale.jpg',
+    image: '/assets/web/card-cloud-scale.jpg',
     highlights: [
       'Global edge distribution for fast installer downloads',
       'SHA-256 release verification manifests per build',
@@ -47,7 +47,7 @@ const MODULES = [
     badge: 'Connected Workspace',
     title: 'Team Collaboration Hub',
     tagline: 'Unified release notes, shared presets, and developer documentation in one portal.',
-    image: '/assets/card-collab-hub.jpg',
+    image: '/assets/web/card-collab-hub.jpg',
     highlights: [
       'Shared token design system across HTML & React portals',
       'Transparent funding tracker & community release roadmaps',
@@ -87,7 +87,7 @@ export default function PlatformPage({ navigate }) {
             </div>
 
             <div className="subpage-hero__card">
-              <img src="/assets/card-ai-copilot.jpg" alt={`${BRAND.name} Platform Showcase`} />
+              <img src="/assets/web/card-ai-copilot.jpg" alt={`${BRAND.name} Platform Showcase`} />
             </div>
           </div>
         </section>

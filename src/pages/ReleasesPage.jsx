@@ -12,7 +12,7 @@ const RELEASES = [
     title: 'SafeDrive Cleaner v3.3.6 — Native Rust Scan Engine',
     summary:
       'Introduces safedrive_core.dll with parallel jwalk traversal, rayon SHA-256 duplicate verification, SafeCache tiers, and MemoryManager heap trimming (24 MB idle).',
-    icon: '/assets/safedrive-icon.png',
+    icon: '/assets/apps/safedrive-icon.png',
     downloadUrl:
       'https://github.com/beatz-maaraz/SafeDriveCleaner/raw/master/Step-by-step%20installer/SafeDriveCleanerSetup-3.3.6.exe',
     downloadName: 'SafeDriveCleanerSetup-3.3.6.exe',
@@ -27,7 +27,7 @@ const RELEASES = [
     title: 'AutomateHZ — Auto Refresh Rate Switcher',
     summary:
       'Standalone PyInstaller executable monitoring psutil AC/Battery status and switching displays cleanly between 165 Hz+ gaming fluidity and 60 Hz battery saver via Win32 DEVMODEW.',
-    icon: '/assets/automatehz-icon.png',
+    icon: '/assets/apps/automatehz-icon.png',
     downloadUrl: 'https://github.com/beatz-maaraz/AutomateHZ/raw/main/dist/autorefresh.exe',
     downloadName: 'autorefresh.exe',
     pageRoute: '/autorefreshrate',
@@ -41,7 +41,7 @@ const RELEASES = [
     title: `${BRAND.name} React Portal — Clean Routing & Fluent Artwork`,
     summary:
       'Migrated the full app portal into Vite + React 19 with clean History API URLs, gliding sticky header indicators, horizontal carousel tracks, and custom 16:9 product showcase visuals.',
-    image: '/assets/card-flagship.jpg',
+    image: '/assets/web/card-flagship.jpg',
     pageRoute: '/docs',
     tags: ['React 19', 'Vite 6', 'Clean History Routing'],
   },
@@ -80,7 +80,7 @@ export default function ReleasesPage({ navigate }) {
             </div>
 
             <div className="subpage-hero__card">
-              <img src="/assets/card-collab-hub.jpg" alt="Releases and Resources Hub" />
+              <img src="/assets/web/card-collab-hub.jpg" alt="Releases and Resources Hub" />
             </div>
           </div>
         </section>
