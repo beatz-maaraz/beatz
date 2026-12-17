@@ -1752,11 +1752,37 @@
 }
 
 @media (max-width: 640px) {
+  .app-sticky-header .site-header__inner {
+    gap: 8px;
+  }
+  .app-sticky-header .app-back-btn {
+    display: none;
+  }
+  .app-sticky-header .brand-logo {
+    min-width: 0;
+    font-size: 0.95rem;
+    gap: 7px;
+  }
   .sdc-hero {
     padding-block: 32px 40px;
   }
   .sdc-hero__grid {
     gap: 28px;
+  }
+  .sdc-hero__grid > *,
+  .sdc-3col > *,
+  .sdc-2col > *,
+  .arch-flow > * {
+    min-width: 0;
+  }
+  .sdc-brand-chip {
+    max-width: 100%;
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+  .sdc-window__bar {
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .sdc-cta-row {
     flex-direction: column;
@@ -1915,19 +1941,20 @@ body.gaming-theme {
 .gaming-hero::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -36px;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.8) 20%, transparent 75%);
   animation: gridDrift 18s linear infinite;
+  will-change: transform;
   pointer-events: none;
 }
 
 @keyframes gridDrift {
-  from { background-position: 0 0; }
-  to { background-position: 36px 36px; }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(36px, 36px, 0); }
 }
 
 .gaming-hero__grid {
@@ -2463,6 +2490,24 @@ body.gaming-theme {
   }
   .gaming-hero__grid {
     gap: 28px;
+  }
+  .gaming-hero__grid > *,
+  .g-3col > *,
+  .g-2col > *,
+  .arch-flow > * {
+    min-width: 0;
+  }
+  .gaming-chip {
+    max-width: 100%;
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+  .laptop-screen {
+    padding: 16px;
+  }
+  .screen-hud-top {
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .gaming-cta-row {
     flex-direction: column;

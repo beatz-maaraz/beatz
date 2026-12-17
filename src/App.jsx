@@ -84,24 +84,18 @@ export default function App() {
       document.querySelectorAll('.reveal, .card, .feature-banner, .quick-link')
     );
 
-    const revealInViewport = () => {
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      targets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh + 120) {
-          el.classList.add('is-visible');
-        }
-      });
-    };
-
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-reveal');
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+              const el = entry.target;
+              el.classList.add('is-visible');
+              observer.unobserve(el);
+              setTimeout(() => {
+                el.style.transitionDelay = '';
+              }, 550);
             }
           });
         },
@@ -109,14 +103,11 @@ export default function App() {
       );
       targets.forEach((el, idx) => {
         el.classList.add('reveal');
-        el.style.transitionDelay = `${(idx % 4) * 50}ms`;
+        el.style.transitionDelay = `${(idx % 4) * 45}ms`;
         observer.observe(el);
       });
-      window.addEventListener('scroll', revealInViewport, { passive: true });
-      revealInViewport();
       return () => {
         observer.disconnect();
-        window.removeEventListener('scroll', revealInViewport);
       };
     } else {
       targets.forEach((el) => el.classList.add('is-visible'));

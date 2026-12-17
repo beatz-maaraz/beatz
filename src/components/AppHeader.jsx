@@ -42,7 +42,10 @@ export default function AppHeader({
   }, [activeId, updateIndicator]);
 
   useEffect(() => {
-    function onScroll() {
+    let rafId = 0;
+
+    function updateOnScroll() {
+      rafId = 0;
       setIsScrolled(window.scrollY > 12);
       if (Date.now() < lockUntilRef.current) return;
 
@@ -62,9 +65,19 @@ export default function AppHeader({
       });
       setActiveId(current);
     }
+
+    function onScroll() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateOnScroll);
+      }
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    updateOnScroll();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [links]);
 
   const scrollToSection = (id) => {
